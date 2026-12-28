@@ -7,6 +7,7 @@ import styled from 'styled-components';
 
 import { AutoColumn } from '@/app/components/Column';
 import CurrencyInputPanel from '@/app/components/CurrencyInputPanel';
+import { Link } from '@/app/components/Link';
 import { BrightPanel } from '@/app/components/Panel';
 import { CurrencySelectionType } from '@/app/components/SearchModal/CurrencySearch';
 import SolanaAccountExistenceWarning from '@/app/components/SolanaAccountExistenceWarning';
@@ -14,6 +15,7 @@ import StellarSponsorshipModal from '@/app/components/StellarSponsorshipModal';
 import StellarTrustlineModal from '@/app/components/StellarTrustlineModal';
 import { Typography } from '@/app/theme';
 import FlipIcon from '@/assets/icons/flip.svg';
+import { NETWORK_ID } from '@/constants/config';
 import useManualAddresses from '@/hooks/useManualAddresses';
 import { useSignedInWallets } from '@/hooks/useWallets';
 import { useRatesWithOracle } from '@/queries/reward';
@@ -32,6 +34,7 @@ export default function SwapPanel() {
   const {
     currencyBalances,
     currencies,
+    insufficientInput,
     percents,
     sourceAddress,
     direction,
@@ -44,6 +47,15 @@ export default function SwapPanel() {
   const signedInWallets = useSignedInWallets();
   const { recipient, independentField } = useSwapState();
   const isRecipientCustom = recipient !== null && !signedInWallets.some(wallet => wallet.address === recipient);
+  const showFundingOptions =
+    import.meta.env.VITE_BITPONT_FUNDING === 'true' &&
+    NETWORK_ID === 1 &&
+    sourceAddress &&
+    recipient &&
+    !isRecipientCustom &&
+    insufficientInput &&
+    direction.from === '0xa4b1.arbitrum' &&
+    currencies[Field.INPUT]?.address.toLowerCase() === '0xaf88d065e77c8cc2239327c5edb3a432268e5831';
 
   const { onUserInput, onCurrencySelection, onSwitchTokens, onPercentSelection, onChangeRecipient, onChainSelection } =
     useSwapActionHandlers();
@@ -237,6 +249,38 @@ export default function SwapPanel() {
               showSolanaWarning={showSolanaWarning}
             />
           </Flex>
+
+          {showFundingOptions && (
+            <Box mt={2} sx={{ textAlign: 'center' }}>
+              <details>
+                <summary>
+                  <Trans>Get USDC on Arbitrum</Trans>
+                </summary>
+                <Typography mt={2}>
+                  <Trans>
+                    Bitpont opens in a new tab and may earn a fee. Check the receiving wallet, minimum output and gas
+                    costs there. Return here for a new quote after your balance updates.
+                  </Trans>
+                </Typography>
+                <AutoColumn gap="8px" mt={2}>
+                  <Link
+                    href="https://www.bitpont.com/swap/arbitrum/eth/usdc/#swap-workspace"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Trans>Swap ETH for USDC on Arbitrum ↗</Trans>
+                  </Link>
+                  <Link
+                    href="https://www.bitpont.com/bridge/polygon/usdc/arbitrum/usdc/#bridgeTicket"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Trans>Bridge USDC from Polygon ↗</Trans>
+                  </Link>
+                </AutoColumn>
+              </details>
+            </Box>
+          )}
 
           {stellarValidation?.ok === false && stellarValidation.error && recipient && (
             <Flex alignItems="center" justifyContent="center" mt={2} flexDirection="column">

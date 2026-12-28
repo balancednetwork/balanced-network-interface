@@ -477,6 +477,7 @@ export function useDerivedSwapInfo(): {
 }
 
 export function useDerivedTradeInfo(): {
+  insufficientInput: boolean;
   sourceAddress: string | undefined;
   currencies: { [field in Field]?: XToken };
   percents: { [field in Field]?: number };
@@ -757,19 +758,15 @@ export function useDerivedTradeInfo(): {
     inputError = inputError ?? t`Select a token`;
   }
 
-  //check sufficient balance
+  // Use the full quoted input for exact-output trades, never the rounded display amount.
+  let insufficientInput = false;
   if (quote && currencyBalances[Field.INPUT]) {
-    if (isExactIn) {
-      // For exact input: check if user has enough input currency for the amount they typed
-      if (parsedAmount?.greaterThan(currencyBalances[Field.INPUT])) {
-        inputError = t`Insufficient ${formatSymbol(currencies[Field.INPUT]?.symbol)}`;
-      }
-    } else {
-      // For exact output: check if user has enough input currency for the required input amount from quote
-      const requiredInputAmount = CurrencyAmount.fromRawAmount(currencies[Field.INPUT]!, quote.quoted_amount);
-      if (requiredInputAmount.greaterThan(currencyBalances[Field.INPUT])) {
-        inputError = t`Insufficient ${formatSymbol(currencies[Field.INPUT]?.symbol)}`;
-      }
+    const requiredInput = isExactIn
+      ? parsedAmount
+      : CurrencyAmount.fromRawAmount(currencies[Field.INPUT]!, quote.quoted_amount);
+    insufficientInput = requiredInput?.greaterThan(currencyBalances[Field.INPUT]) ?? false;
+    if (insufficientInput) {
+      inputError = t`Insufficient ${formatSymbol(currencies[Field.INPUT]?.symbol)}`;
     }
   }
 
@@ -853,6 +850,7 @@ export function useDerivedTradeInfo(): {
 
   return {
     sourceAddress,
+    insufficientInput: insufficientInput && !quoteQueryLoading && !stellarValidationQuery.isLoading,
     currencies,
     currencyBalances,
     parsedAmount,

@@ -54,6 +54,7 @@ export default function SwapPanel() {
     recipient &&
     !isRecipientCustom &&
     insufficientInput &&
+    (direction.to !== 'stellar' || (stellarValidation?.ok && stellarTrustlineValidation?.ok)) &&
     direction.from === '0xa4b1.arbitrum' &&
     currencies[Field.INPUT]?.address.toLowerCase() === '0xaf88d065e77c8cc2239327c5edb3a432268e5831';
 

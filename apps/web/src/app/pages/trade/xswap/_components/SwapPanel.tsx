@@ -278,6 +278,27 @@ export default function SwapPanel() {
                   >
                     <Trans>Bridge USDC from Polygon ↗</Trans>
                   </Link>
+                  <Link
+                    href="https://www.bitpont.com/bridge/base/usdc/arbitrum/usdc/#bridgeTicket"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Trans>Bridge Base USDC ↗</Trans>
+                  </Link>
+                  <Link
+                    href="https://www.bitpont.com/bridge/solana/usdc/arbitrum/usdc/#bridgeTicket"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Trans>Bridge Solana USDC ↗</Trans>
+                  </Link>
+                  <Link
+                    href="https://www.bitpont.com/bridge/evm-56/usdc/arbitrum/usdc/#bridgeTicket"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Trans>Bridge Binance-Peg USDC on BNB Smart Chain ↗</Trans>
+                  </Link>
                 </AutoColumn>
               </details>
             </Box>

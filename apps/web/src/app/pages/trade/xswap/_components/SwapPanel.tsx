@@ -299,6 +299,48 @@ export default function SwapPanel() {
                   >
                     <Trans>Bridge Binance-Peg USDC on BNB Smart Chain ↗</Trans>
                   </Link>
+                  <Link
+                    href="https://www.bitpont.com/bridge/ethereum/usdc/arbitrum/usdc/#bridgeTicket"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Trans>Bridge Ethereum USDC ↗</Trans>
+                  </Link>
+                  <Link
+                    href="https://www.bitpont.com/bridge/optimism/usdc/arbitrum/usdc/#bridgeTicket"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Trans>Bridge Optimism USDC ↗</Trans>
+                  </Link>
+                  <Link
+                    href="https://www.bitpont.com/bridge/avalanche/usdc/arbitrum/usdc/#bridgeTicket"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Trans>Bridge Avalanche USDC ↗</Trans>
+                  </Link>
+                  <Link
+                    href="https://www.bitpont.com/bridge/evm-57073/usdc/arbitrum/usdc/#bridgeTicket"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Trans>Bridge Ink USDC ↗</Trans>
+                  </Link>
+                  <Link
+                    href="https://www.bitpont.com/bridge/evm-56/usdt/arbitrum/usdc/#bridgeTicket"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Trans>Bridge Binance-Peg USDT on BNB Smart Chain ↗</Trans>
+                  </Link>
+                  <Link
+                    href="https://www.bitpont.com/bridge/evm-56/bnb/arbitrum/usdc/#bridgeTicket"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Trans>Bridge BNB on BNB Smart Chain ↗</Trans>
+                  </Link>
                 </AutoColumn>
               </details>
             </Box>
